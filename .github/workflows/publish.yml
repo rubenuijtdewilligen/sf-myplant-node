@@ -21,6 +21,7 @@ jobs:
           node-version: "22.x"
           cache: "npm"
 
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npx tsc -p examples/tsconfig.json
       - run: npm publish --provenance --access public
