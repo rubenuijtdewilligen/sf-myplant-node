@@ -1,6 +1,6 @@
 {
   "name": "sf-myplant",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Node.js & TypeScript client for the Semper Florens MyPlant API",
   "homepage": "https://github.com/rubenuijtdewilligen/sf-myplant-node#readme",
   "bugs": {
