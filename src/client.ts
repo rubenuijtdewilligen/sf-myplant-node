@@ -1,8 +1,10 @@
 import { AuthFlow } from "./auth.js";
 import { ActivitiesFlow } from "./endpoints/activities.js";
 import { AddressFlow } from "./endpoints/address.js";
+import { DevicesFlow } from "./endpoints/devices.js";
 import { GalleriesFlow } from "./endpoints/galleries.js";
 import { WudjesFlow } from "./endpoints/wudjes.js";
+
 import type {
   Activity,
   ActivitySignup,
@@ -37,8 +39,9 @@ export class MyPlantClient {
   public auth: AuthFlow;
   public activities: ActivitiesFlow;
   public address: AddressFlow;
-  public wudjes: WudjesFlow;
+  public devices: DevicesFlow;
   public galleries: GalleriesFlow;
+  public wudjes: WudjesFlow;
 
   public baseUrl: string;
   public token: string | null = null;
@@ -52,6 +55,7 @@ export class MyPlantClient {
     this.auth = new AuthFlow(this);
     this.activities = new ActivitiesFlow(this);
     this.address = new AddressFlow(this);
+    this.devices = new DevicesFlow(this);
     this.galleries = new GalleriesFlow(this);
     this.wudjes = new WudjesFlow(this);
   }

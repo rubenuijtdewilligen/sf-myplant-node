@@ -170,3 +170,19 @@ export interface PhotoGallery {
   preview: string | null;
   created: string;
 }
+
+export type DevicePlatform = "ios" | "android" | "web";
+
+export interface RegisterDeviceRequest {
+  deviceId: string;
+  platform?: DevicePlatform;
+}
+
+export interface UnregisterDeviceRequest {
+  deviceId: string;
+}
+
+export interface DeviceResponse {
+  success?: boolean;
+  message?: string;
+}
