@@ -186,3 +186,14 @@ export interface DeviceResponse {
   success?: boolean;
   message?: string;
 }
+
+export interface HeartbeatDeviceRequest {
+  deviceId: string;
+}
+
+export interface HeartbeatDeviceResponse {
+  success: boolean;
+  lastSeen?: string;
+  needsRegistration?: boolean;
+  message?: string;
+}

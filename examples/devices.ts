@@ -20,6 +20,12 @@ async function runExample() {
     });
     console.log("Device registered!");
 
+    console.log("Sending device heartbeat...");
+    const hb = await myplant.devices.heartbeat({
+      deviceId: "ExponentPushToken[example-token]",
+    });
+    console.log("Heartbeat updated lastSeen:", hb.lastSeen);
+
     console.log("Unregistering device...");
     await myplant.devices.unregister({
       deviceId: "ExponentPushToken[example-token]",

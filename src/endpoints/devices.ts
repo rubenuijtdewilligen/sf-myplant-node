@@ -1,6 +1,8 @@
 import type { MyPlantClient } from "../client.js";
 import type {
   DeviceResponse,
+  HeartbeatDeviceRequest,
+  HeartbeatDeviceResponse,
   RegisterDeviceRequest,
   UnregisterDeviceRequest,
 } from "../types.js";
@@ -30,6 +32,18 @@ export class DevicesFlow {
   ): Promise<DeviceResponse> {
     return this.client.request<DeviceResponse>("/devices", {
       method: "DELETE",
+      body: JSON.stringify(info),
+    });
+  }
+
+  /**
+   * Updates the last_seen timestamp for an already registered push device.
+   */
+  public async heartbeat(
+    info: HeartbeatDeviceRequest,
+  ): Promise<HeartbeatDeviceResponse> {
+    return this.client.request<HeartbeatDeviceResponse>("/devices/heartbeat", {
+      method: "POST",
       body: JSON.stringify(info),
     });
   }
